@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const API_URL = "https://zohaibhaider-fraud-detector-api.hf.space";
+const API_URL = "https://zohaibhaider-fraud-api.hf.space";
 
 export default function App() {
   const [rowId, setRowId] = useState("");
@@ -32,7 +32,6 @@ export default function App() {
     <div style={{ minHeight: "100vh", background: "#0f1117", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Segoe UI', sans-serif", padding: "20px" }}>
       <div style={{ width: "100%", maxWidth: "520px" }}>
 
-        {/* Header */}
         <div style={{ textAlign: "center", marginBottom: "32px" }}>
           <span style={{ background: "#1e3a5f", color: "#60a5fa", fontSize: "11px", fontWeight: 600, letterSpacing: "1.5px", textTransform: "uppercase", padding: "4px 14px", borderRadius: "20px", display: "inline-block", marginBottom: "14px" }}>
             ML Powered · Live API
@@ -41,10 +40,8 @@ export default function App() {
           <p style={{ color: "#6b7280", fontSize: "13px", margin: 0 }}>Random Forest · 99.96% accuracy · 284,807 transactions</p>
         </div>
 
-        {/* Card */}
         <div style={{ background: "#1a1d27", border: "1px solid #2a2d3e", borderRadius: "16px", padding: "32px" }}>
 
-          {/* Input */}
           <div style={{ marginBottom: "16px" }}>
             <label style={{ display: "block", fontSize: "13px", fontWeight: 500, color: "#9ca3af", marginBottom: "8px" }}>
               Transaction Number
@@ -53,7 +50,7 @@ export default function App() {
               type="number"
               min="1"
               max="1000"
-              placeholder="e.g. 542"
+              placeholder="e.g. 624"
               value={rowId}
               onChange={e => setRowId(e.target.value)}
               onKeyDown={e => e.key === "Enter" && rowId && analyse(rowId)}
@@ -64,7 +61,6 @@ export default function App() {
             </p>
           </div>
 
-          {/* Analyse button */}
           <button
             onClick={() => rowId && analyse(rowId)}
             disabled={!rowId || loading}
@@ -72,15 +68,14 @@ export default function App() {
             {loading ? "Analysing..." : "Analyse Transaction"}
           </button>
 
-          {/* Quick test buttons */}
           <div style={{ display: "flex", gap: "10px", marginBottom: "8px" }}>
             <button onClick={() => { setRowId("542"); analyse("542"); }}
               style={{ flex: 1, padding: "10px", background: "#2d0f0f", border: "1px solid #7f1d1d", borderRadius: "8px", color: "#f87171", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}>
               Try Fraud (542)
             </button>
-            <button onClick={() => { setRowId("4921"); analyse("4921"); }}
+            <button onClick={() => { setRowId("624"); analyse("624"); }}
               style={{ flex: 1, padding: "10px", background: "#2d0f0f", border: "1px solid #7f1d1d", borderRadius: "8px", color: "#f87171", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}>
-              Try Fraud (4921) ⚠️ out of range
+              Try Fraud (624)
             </button>
             <button onClick={() => { setRowId("1"); analyse("1"); }}
               style={{ flex: 1, padding: "10px", background: "#0d2318", border: "1px solid #14532d", borderRadius: "8px", color: "#4ade80", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}>
@@ -91,14 +86,12 @@ export default function App() {
             Known fraud rows: 542, 624 · Known normal rows: 1, 500
           </p>
 
-          {/* Error */}
           {error && (
             <div style={{ background: "#2d0f0f", border: "1px solid #7f1d1d", borderRadius: "10px", padding: "16px", color: "#f87171", fontSize: "13px", marginBottom: "16px" }}>
               {error}
             </div>
           )}
 
-          {/* Result */}
           {result && !loading && (
             <div style={{ background: isFraud ? "#2d0f0f" : "#0d2318", border: `1px solid ${isFraud ? "#7f1d1d" : "#14532d"}`, borderRadius: "12px", padding: "28px", textAlign: "center" }}>
 
@@ -136,7 +129,6 @@ export default function App() {
             </div>
           )}
 
-          {/* Stats */}
           <div style={{ display: "flex", gap: "10px", marginTop: "24px" }}>
             {[["99.96%", "Accuracy"], ["284,807", "Transactions"], ["82%", "Fraud recall"]].map(([val, label]) => (
               <div key={label} style={{ flex: 1, background: "#0f1117", border: "1px solid #2a2d3e", borderRadius: "10px", padding: "12px", textAlign: "center" }}>
@@ -148,7 +140,7 @@ export default function App() {
         </div>
 
         <p style={{ textAlign: "center", color: "#374151", fontSize: "12px", marginTop: "16px" }}>
-          API hosted on Hugging Face · zohaibhaider-fraud-detector-api.hf.space
+          API hosted on Hugging Face · zohaibhaider-fraud-api.hf.space
         </p>
       </div>
     </div>
